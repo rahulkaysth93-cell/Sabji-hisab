@@ -25,7 +25,7 @@ public class MainActivity extends Activity {
 
         webView.setWebViewClient(new WebViewClient());
 
-        webView.loadUrl("https://rahulkaysth93-cell.github.io/Sabji-hisaab/");
+        webView.loadUrl("https://rahulkaysth93-cell.github.io/Sabji-hisab/");
     }
 
     @Override
