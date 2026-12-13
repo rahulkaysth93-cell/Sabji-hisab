@@ -5,6 +5,7 @@ import android.app.Activity;
 import android.os.Bundle;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 
 public class MainActivity extends Activity {
@@ -24,7 +25,12 @@ public class MainActivity extends Activity {
 
         webView.setWebViewClient(new WebViewClient());
 
-        webView.loadUrl("https://rahulkaysth93-cell.github.io/Sabji-hisab/");
+        // JavaScript के Alert, Prompt और Confirm चालू करें
+        webView.setWebChromeClient(new WebChromeClient());
+
+        webView.loadUrl(
+            "https://rahulkaysth93-cell.github.io/Sabji-hisab/"
+        );
     }
 
     @Override
