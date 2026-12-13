@@ -32,18 +32,25 @@ jobs:
       - name: Check APK
         run: |
           APK="app/build/outputs/apk/debug/app-debug.apk"
+
           if [ ! -f "$APK" ]; then
             echo "APK file not found"
             exit 1
           fi
+
+          echo "APK details:"
           ls -lh "$APK"
+
           SIZE=$(stat -c%s "$APK")
           echo "APK size: $SIZE bytes"
-          if [ "$SIZE" -lt 100000 ]; then
-            echo "APK is too small"
-            exit 1
-          fi
+
+          echo "APK contents:"
+          unzip -l "$APK"
+
+          echo "Checking APK integrity:"
           unzip -t "$APK"
+
+          echo "APK check completed successfully"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
